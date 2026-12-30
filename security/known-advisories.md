@@ -52,6 +52,15 @@ outside FINOS Categories A and B (LGPL is Category X there, and in ADR-0004 sinc
   declares `Unlicense`, which is Category A and on the allow list. GitHub's detector reports
   `LicenseRef-scancode-public-domain AND Unlicense`, the first term read from the Unlicense's own
   public-domain dedication.
+- **`golang.org/x/net`, `golang.org/x/sys`, `golang.org/x/time`** (the runtime image's kubectl build,
+  `core/runtime/kubectl/go.mod`) declare BSD-3-Clause, Category A and on the allow list. Each module
+  also ships Go's `PATENTS` file — an additional IP-rights *grant* from Google, adding permissions
+  rather than restricting any — which GitHub's detector reads as a second conjunctive term
+  (`BSD-3-Clause AND LicenseRef-scancode-google-patent-license-golang`).
+- **`github.com/opencontainers/go-digest`** 1.0.0 (a kubectl dependency, same module) declares
+  Apache-2.0, Category A. Its repository carries a second licence file, `LICENSE.docs` (CC-BY-SA-4.0,
+  itself Category A), which its README applies to the README and CONTRIBUTING files only; GitHub's
+  detector reads it as covering the code too and reports `Apache-2.0 AND CC-BY-SA-4.0`.
 
 ## Third-party images (Trivy)
 

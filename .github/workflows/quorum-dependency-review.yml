@@ -49,8 +49,11 @@ jobs:
           # requests)"). Each is a package whose DECLARED licence is Category A or B but whose
           # detected expression is not: GitHub's detector reads PSF-2.0 as GPL-1.0-or-later, the
           # json-schema disjunction as an AND, and the Unlicense's public-domain dedication as a
-          # second term. libvips behind sharp (LGPL-3.0-or-later) is Category X and stays only in
-          # services/dashboard, the retiring 0.10 client this line does not build (.gateignore).
+          # second term. The golang entries below are the kubectl build's modules: the detector
+          # reads Go's PATENTS file (an additional IP-rights grant, not a licence) and go-digest's
+          # docs-only CC-BY-SA-4.0 as second conjunctive terms. libvips behind sharp
+          # (LGPL-3.0-or-later) is Category X and stays only in services/dashboard, the retiring
+          # 0.10 client this line does not build (.gateignore).
           allow-dependencies-licenses: >-
             pkg:pypi/typing-extensions,
             pkg:npm/json-schema,
@@ -68,7 +71,11 @@ jobs:
             pkg:npm/%40img/sharp-wasm32,
             pkg:npm/%40img/sharp-win32-arm64,
             pkg:npm/%40img/sharp-win32-ia32,
-            pkg:npm/%40img/sharp-win32-x64
+            pkg:npm/%40img/sharp-win32-x64,
+            pkg:golang/github.com/opencontainers/go-digest,
+            pkg:golang/golang.org/x/net,
+            pkg:golang/golang.org/x/sys,
+            pkg:golang/golang.org/x/time
           # No allow-ghsas: the advisories security/known-advisories.md lists for OSV (minimatch
           # GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4, fast-xml-parser GHSA-474x-hrwr-fgx4) are
           # Low or Medium, below fail-on-severity: high.
